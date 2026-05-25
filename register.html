@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>User Registration</title>
+
+    <link rel="stylesheet"
+          href="css/style.css">
+
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">
+        🎬 Movie Event Hub
+    </div>
+
+    <nav>
+
+        <a href="index.html">Home</a>
+
+        <a href="events.html">Events</a>
+
+        <a href="login.html">Login</a>
+
+        <a href="admin.html">Admin</a>
+
+    </nav>
+
+</header>
+
+<div class="form-container">
+
+    <form id="registerForm"
+          class="form-box">
+
+        <h2>Create Account</h2>
+
+        <input type="text"
+               id="name"
+               placeholder="Enter Full Name"
+               required>
+
+        <input type="email"
+               id="email"
+               placeholder="Enter Email"
+               required>
+
+        <input type="password"
+               id="password"
+               placeholder="Enter Password"
+               required>
+
+        <button type="submit">
+            Register
+        </button>
+
+        <p class="bottom-text">
+
+            Already have account?
+
+            <a href="login.html">
+                Login
+            </a>
+
+        </p>
+
+    </form>
+
+</div>
+
+<script>
+
+document
+.getElementById("registerForm")
+.addEventListener("submit",
+
+async function(e){
+
+    e.preventDefault();
+
+    const userData = {
+
+        name:
+        document.getElementById("name").value,
+
+        email:
+        document.getElementById("email").value,
+
+        password:
+        document.getElementById("password").value
+
+    };
+
+    try{
+
+        const response = await fetch(
+
+            "http://localhost:5000/api/users/register",
+
+            {
+
+                method:"POST",
+
+                headers:{
+                    "Content-Type":"application/json"
+                },
+
+                body:JSON.stringify(userData)
+
+            }
+
+        );
+
+        const data = await response.text();
+
+        alert(data);
+
+        if(data === "User Registered Successfully"){
+
+            window.location.href =
+            "login.html";
+
+        }
+
+    }
+
+    catch(error){
+
+        alert(
+            "Server Not Connected"
+        );
+
+        console.log(error);
+
+    }
+
+});
+
+</script>
+
+</body>
+
+</html>
